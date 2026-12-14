@@ -1,0 +1,215 @@
+html {
+  scroll-;
+
+  overflow-y: scroll;
+  scrollbar-color: #FFD84D #12263A;
+}
+::-webkit-scrollbar {
+  width: 14px;
+}
+::-webkit-scrollbar-track {
+  background: #12263A;
+}
+::-webkit-scrollbar-thumb {
+  background: #FFD84D;
+}
+
+/* Page basics */
+body {
+  margin: 0;
+  background: #F2F5F8;
+  color: #12263A;
+  font-family: "Source Sans 3", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.6;
+
+  background-image: url(studentcenter_atnight.png);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+}
+h1, h2, h3 {
+  font-family: Bitter, Georgia, serif;
+}
+
+/* Header and menu */
+header {
+  background: #12263A;
+  color: white;
+  padding: 20px;
+}
+h1 {
+  margin: 0 0 12px;
+  text-align: center;
+}
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+nav button {
+  font-size: 16px;
+  background: white;
+  border: 2px solid white;
+  padding: 6px 14px;
+  cursor: pointer;
+  justify-content: center;
+}
+nav button.active {
+  background: #FFD84D;
+  border-color: #FFD84D;
+}
+
+nav button, .next {
+  transition: transform 0.1s;
+}
+
+nav button:active, .next:active {
+  transform: scale(0.93);
+}
+
+nav button:hover {
+  background: #FFD84D;
+  border-color: #FFD84D;
+}
+
+.next:hover {
+  background: white;
+}
+
+nav button, .next {
+  border-radius: 6px;
+  box-shadow: 0 4px 0 #8A9BB0;
+  margin-bottom: 4px;
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+nav button.active, .next {
+  box-shadow: 0 4px 0 #B8941F;
+}
+
+nav button:active, .next:active {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 transparent;
+}
+
+/* Pages: only the active one shows */
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+.page {
+  display: none;
+}
+.page.active {
+  display: block;
+  animation: fadeInUp 0.4s ease;
+}
+
+.page.leaving {
+  animation: fadeOutDown 0.3s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOutDown {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(20px); }
+}
+
+/* Content boxes */
+.card {
+  background: white;
+  border: 2px solid #12263A;
+  padding: 0 20px;
+  margin-bottom: 16px;
+}
+
+.page {
+  display: none;
+  background: white;
+  border: 2px solid #12263A;
+  padding: 20px;
+}
+table {
+  width: 100%;
+  background: white;
+  border-collapse: collapse;
+}
+th, td {
+  border: 2px solid #12263A;
+  padding: 8px;
+  text-align: left;
+}
+.note {
+  font-size: 14px;
+  color: #4A5F73;
+}
+
+#back, #forward {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  background: #12263A;
+  color: #FFD84D;
+  border: 3px solid #FFD84D;
+  font-size: 22px;
+  vertical-align: middle;
+  box-shadow: 0 4px 0 #B8941F;
+}
+
+#back:hover, #forward:hover {
+  background: #FFD84D;
+  color: #12263A;
+}
+
+#back:active, #forward:active {
+  box-shadow: 0 0 0 transparent;
+}
+
+.card summary {
+  font-family: Bitter, Georgia, serif;
+  font-size: 20px;
+  font-weight: bold;
+  padding: 14px 0;
+  cursor: pointer;
+}
+
+.card summary:hover {
+  color: #1F4068;
+}
+
+.card[open] summary {
+  border-bottom: 3px solid #FFD84D;
+  margin-bottom: 12px;
+}
+
+main {
+  padding-bottom: 60px;
+}
+
+.choice {
+  cursor: pointer;
+}
+
+.choice:hover td {
+  background: #FFF3B0;
+}
+
+.choice.picked td {
+  background: #FFD84D;
+  font-weight: bold;
+}
+
+#table-message {
+  background: #12263A;
+  color: white;
+  padding: 10px 14px;
+}
